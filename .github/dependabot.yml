@@ -4,17 +4,29 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 3
+    # Major upgrades (Angular, Tailwind, TypeScript, ...) are done by hand.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
+      # One PR for all security fixes instead of one per advisory.
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
       angular:
         patterns:
           - "@angular/*"
           - "@angular-devkit/*"
           - "ngx-markdown"
+          - "zone.js"
       others:
-        patterns:
-          - "*"
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
