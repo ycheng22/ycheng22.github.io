@@ -7,6 +7,7 @@ import { BlogPostSummary } from '../../models/blog-post.model';
   selector: 'app-blog-card',
   standalone: true,
   imports: [CommonModule],
+  host: { class: 'block h-full' },
   templateUrl: './blog-card.component.html',
   styleUrls: ['./blog-card.component.scss'],
 })

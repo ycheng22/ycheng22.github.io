@@ -49,3 +49,13 @@ export interface Certification {
   status: 'Certified' | 'Passed';
   image?: string;
 }
+
+
+export interface SkillCategory {
+  title: string;
+  /** Tailwind gradient stops for the icon tile */
+  color: string;
+  /** SVG path data on a 24×24 viewBox */
+  icon: string[];
+  items: string[];
+}

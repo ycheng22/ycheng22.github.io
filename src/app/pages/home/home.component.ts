@@ -2,6 +2,7 @@ import { Component, computed } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PROFILE } from '../../data/profile';
 import { PROJECTS } from '../../data/projects';
+import { SKILL_DOMAIN, SKILL_ICONS, SKILLS } from '../../data/skills';
 import { BlogCardComponent } from '../../components/blog-card/blog-card.component';
 import { BlogService } from '../../services/blog.service';
 import { Journey } from './journey/journey';
@@ -17,6 +18,14 @@ export class HomeComponent {
   readonly blogPosts = this.blogService.blogPosts;
   readonly urls = PROFILE.links;
   readonly projects = PROJECTS;
+  // Three desktop columns; `position` keeps the list order when columns collapse
+  readonly skillColumns = [0, 1, 2].map((column) =>
+    SKILLS.map((skill, position) => ({ ...skill, position })).filter(
+      ({ position }) => position % 3 === column,
+    ),
+  );
+  readonly skillDomain = SKILL_DOMAIN;
+  readonly skillIcons = SKILL_ICONS;
 
   readonly pinnedPosts = computed(() => this.blogPosts().filter((post) => post.pinned));
 
