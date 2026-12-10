@@ -1,23 +1,22 @@
 import { Component, computed } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PROFILE } from '../../data/profile';
-import { PROJECTS } from '../../data/projects';
 import { SKILL_DOMAIN, SKILL_ICONS, SKILLS } from '../../data/skills';
 import { BlogCardComponent } from '../../components/blog-card/blog-card.component';
+import { ProjectCarouselComponent } from '../../components/project-carousel/project-carousel.component';
 import { BlogService } from '../../services/blog.service';
 import { Journey } from './journey/journey';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterModule, BlogCardComponent, Journey],
+  imports: [RouterModule, BlogCardComponent, ProjectCarouselComponent, Journey],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent {
   readonly blogPosts = this.blogService.blogPosts;
   readonly urls = PROFILE.links;
-  readonly projects = PROJECTS;
   // Three desktop columns; `position` keeps the list order when columns collapse
   readonly skillColumns = [0, 1, 2].map((column) =>
     SKILLS.map((skill, position) => ({ ...skill, position })).filter(

@@ -9,14 +9,26 @@ export interface Profile {
   links: { linkedIn: string; github: string };
 }
 
+export type ProjectGroup = 'project' | 'lab';
+
+/** One measured result on a project card, e.g. NDCG@10 0.417 → 0.581 (+39%) */
+export interface ProjectReading {
+  label: string;
+  value: string;
+  delta?: string;
+}
+
 export interface Project {
   name: string;
-  subtitle: string;
+  group: ProjectGroup;
+  tagline: string;
   summary: string;
-  metrics: string[];
+  image: string; // 16:9 preview under /img/projects
+  status?: 'live' | 'in-progress';
+  readings: ProjectReading[];
   stack: string[];
-  details: string[];
-  link: { label: 'Live demo' | 'GitHub'; url: string };
+  repo: string;
+  demo?: string;
 }
 
 export interface Experience {

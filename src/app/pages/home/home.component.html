@@ -135,65 +135,11 @@
           </div>
           <h2 class="text-5xl font-bold text-gray-900 mb-4">AI Projects</h2>
           <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-            Independent AI systems I built and evaluated end to end, with measured results.
+            AI apps I built end to end, and labs where I measured what works.
           </p>
         </div>
 
-        <div class="grid gap-8 lg:grid-cols-3">
-          @for (project of projects; track project.name) {
-          <article
-            class="group flex flex-col bg-white rounded-2xl shadow-xl hover:shadow-2xl border border-slate-200 p-8 transition-all duration-300 hover:-translate-y-2"
-          >
-            <h3 class="text-2xl font-bold text-slate-900 mb-1">{{ project.name }}</h3>
-            <p class="text-sm font-semibold text-sky-700 mb-4">{{ project.subtitle }}</p>
-            <p class="text-slate-600 leading-relaxed mb-5">{{ project.summary }}</p>
-
-            <div class="flex flex-wrap gap-2 mb-5">
-              @for (metric of project.metrics; track metric) {
-              <span
-                class="inline-block py-1.5 px-3 rounded-full bg-gradient-to-r from-blue-50 to-teal-50 text-blue-700 text-xs font-bold shadow-sm border border-blue-100"
-              >
-                {{ metric }}
-              </span>
-              }
-            </div>
-
-            <div class="flex flex-wrap gap-2 mb-5">
-              @for (tech of project.stack; track tech) {
-              <span
-                class="px-3 py-1.5 bg-gradient-to-r from-slate-50 to-slate-100 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200"
-              >
-                {{ tech }}
-              </span>
-              }
-            </div>
-
-            <details class="mb-6 text-sm">
-              <summary class="cursor-pointer font-semibold text-slate-700 hover:text-blue-700">Details</summary>
-              <ul class="mt-3 space-y-2">
-                @for (detail of project.details; track $index) {
-                <li class="flex items-start gap-2 text-slate-600 leading-relaxed">
-                  <span class="text-blue-500 font-bold">•</span>
-                  <span class="flex-1">{{ detail }}</span>
-                </li>
-                }
-              </ul>
-            </details>
-
-            <a
-              [href]="project.link.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-auto inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-sky-600 to-blue-700 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
-            >
-              {{ project.link.label }}
-              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5" />
-              </svg>
-            </a>
-          </article>
-          }
-        </div>
+        <app-project-carousel />
       </div>
     </div>
   </section>
