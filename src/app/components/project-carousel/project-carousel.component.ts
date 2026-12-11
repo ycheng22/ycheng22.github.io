@@ -23,8 +23,11 @@ export class ProjectCarouselComponent {
   readonly groups = (Object.keys(PROJECT_GROUPS) as ProjectGroup[]).map((id) => ({
     id,
     label: PROJECT_GROUPS[id],
+    start: PROJECTS.findIndex((project) => project.group === id),
     span: PROJECTS.filter((project) => project.group === id).length,
   }));
+
+  private hoverTimer?: ReturnType<typeof setTimeout>;
 
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
 
@@ -46,6 +49,7 @@ export class ProjectCarouselComponent {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    destroyRef.onDestroy(() => this.cancelHover());
     afterNextRender(() => {
       const track = this.track().nativeElement;
       let frame = 0;
@@ -73,6 +77,17 @@ export class ProjectCarouselComponent {
   isInView(index: number): boolean {
     const middle = index + 0.5;
     return middle > this.position() && middle < this.position() + this.visible();
+  }
+
+  /** Mouse only: a short pause, so sweeping across the rail doesn't make the track jump */
+  hover(event: PointerEvent, index: number): void {
+    if (event.pointerType !== 'mouse') return;
+    this.cancelHover();
+    this.hoverTimer = setTimeout(() => this.scrollToIndex(index), 120);
+  }
+
+  cancelHover(): void {
+    clearTimeout(this.hoverTimer);
   }
 
   scrollToIndex(index: number): void {

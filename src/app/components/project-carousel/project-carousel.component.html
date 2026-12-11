@@ -103,13 +103,22 @@
     <div class="min-w-0 flex-1">
       <div class="rail-grid">
         @for (group of groups; track group.id) {
-        <div class="dim" [style.grid-column]="'span ' + group.span">
-          <span class="whitespace-nowrap text-xs font-semibold text-slate-500">{{ group.label }}</span>
-        </div>
+        <button
+          type="button"
+          class="rail-group"
+          [style.grid-column]="'span ' + group.span"
+          (click)="scrollToIndex(group.start)"
+          (pointerenter)="hover($event, group.start)"
+          (pointerleave)="cancelHover()"
+        >
+          <span class="dim">
+            <span class="whitespace-nowrap text-xs font-semibold">{{ group.label }}</span>
+          </span>
+        </button>
         }
       </div>
 
-      <div class="relative mt-2 h-0.5 rounded-full bg-slate-200">
+      <div class="relative h-0.5 rounded-full bg-slate-200">
         <div
           class="absolute inset-y-0 rounded-full bg-sky-600"
           [style.left.%]="window().left"
@@ -124,6 +133,8 @@
           class="rail-item"
           [class.rail-item-active]="isInView(i)"
           (click)="scrollToIndex(i)"
+          (pointerenter)="hover($event, i)"
+          (pointerleave)="cancelHover()"
         >
           <span class="sr-only sm:not-sr-only">{{ project.name }}</span>
         </button>

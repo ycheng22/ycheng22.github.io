@@ -115,6 +115,22 @@ $sky: #0284c7;
 }
 
 // Group label drawn as a dimension line: |—— AI projects ——|
+.rail-group {
+  padding-block: 0.5rem;
+  color: #64748b;
+  transition: color 150ms;
+
+  &:hover {
+    color: #0284c7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $sky;
+    outline-offset: -2px;
+    border-radius: 0.25rem;
+  }
+}
+
 .dim {
   display: flex;
   align-items: center;
