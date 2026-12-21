@@ -37,8 +37,13 @@ export class ThemeService {
   }
 
   private apply(theme: Theme): void {
+    const root = document.documentElement;
     this.themeSignal.set(theme);
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    // Swap instantly: without this, every transition-colors element fades through the old theme
+    root.classList.add('theme-switching');
+    root.classList.toggle('dark', theme === 'dark');
+    void document.body.offsetHeight; // flush styles while transitions are off
+    requestAnimationFrame(() => root.classList.remove('theme-switching'));
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
   }
 

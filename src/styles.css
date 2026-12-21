@@ -168,3 +168,10 @@
 .markdown-body th {
   @apply bg-gray-100 font-semibold;
 }
+
+/* Theme switches apply instantly (set briefly by ThemeService.apply) */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
