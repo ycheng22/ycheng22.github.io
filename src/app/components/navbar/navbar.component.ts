@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-navbar',
@@ -8,6 +9,7 @@ import { RouterModule } from '@angular/router';
   templateUrl: './navbar.component.html',
 })
 export class NavbarComponent {
+  readonly theme = inject(ThemeService);
   readonly mobileMenuOpen = signal(false);
 
   toggleMobileMenu(): void {
