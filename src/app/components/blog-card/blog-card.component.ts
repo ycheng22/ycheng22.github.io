@@ -9,7 +9,6 @@ import { BlogPostSummary } from '../../models/blog-post.model';
   imports: [CommonModule],
   host: { class: 'block h-full' },
   templateUrl: './blog-card.component.html',
-  styleUrls: ['./blog-card.component.scss'],
 })
 export class BlogCardComponent {
   @Input() blogPost!: BlogPostSummary;
