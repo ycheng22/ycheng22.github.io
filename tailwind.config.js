@@ -1,10 +1,29 @@
+const defaultColors = require('tailwindcss/colors');
+
+// gray and slate read CSS variables (src/styles.css) so they switch with the theme.
+// In light mode the variables hold Tailwind's own values, so light rendering is unchanged.
+const themed = (name) =>
+  Object.fromEntries(
+    [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => [
+      step,
+      `rgb(var(--${name}-${step}) / <alpha-value>)`,
+    ]),
+  );
+
 module.exports = {
+  darkMode: 'class',
   content: [
     "./src/**/*.{html,ts}",
   ],
   theme: {
     extend: {
       colors: {
+        gray: themed('gray'),
+        slate: themed('slate'),
+        // Fixed grays for elements that are dark in both themes (code blocks, tooltips)
+        ink: defaultColors.gray,
+        // Card / panel background: white in light, slate-900 in dark
+        surface: 'rgb(var(--surface) / <alpha-value>)',
         primary: {
           50: '#f3e8ff',
           100: '#e9d5ff',

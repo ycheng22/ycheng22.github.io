@@ -219,6 +219,14 @@ export class JupyterViewerComponent implements OnChanges, AfterViewChecked {
 
     // 3. Inject into DOM
     this.container.nativeElement.innerHTML = html;
+
+    // Rich outputs render in same-origin srcdoc iframes, which don't inherit the page's
+    // color-scheme. Pin them to light (like an image) so browsers don't auto-darken them.
+    this.container.nativeElement.querySelectorAll('iframe').forEach((frame: HTMLIFrameElement) => {
+      const pinLight = () => frame.contentDocument?.documentElement.style.setProperty('color-scheme', 'only light');
+      frame.addEventListener('load', pinLight);
+      pinLight();
+    });
   }
 
   private highlightCode(): void {

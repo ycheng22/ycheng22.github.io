@@ -6,8 +6,68 @@
 /* Prism syntax highlighting styles */
 
 @layer base {
+  /* Theme palette: gray/slate/surface as RGB channels (see tailwind.config.js).
+     Dark values: step N takes Tailwind's step 50->950, 100->800, 200->700 ... 900->50, 950->white. */
+  :root {
+    --gray-50: 249 250 251;
+    --gray-100: 243 244 246;
+    --gray-200: 229 231 235;
+    --gray-300: 209 213 219;
+    --gray-400: 156 163 175;
+    --gray-500: 107 114 128;
+    --gray-600: 75 85 99;
+    --gray-700: 55 65 81;
+    --gray-800: 31 41 55;
+    --gray-900: 17 24 39;
+    --gray-950: 3 7 18;
+    --slate-50: 248 250 252;
+    --slate-100: 241 245 249;
+    --slate-200: 226 232 240;
+    --slate-300: 203 213 225;
+    --slate-400: 148 163 184;
+    --slate-500: 100 116 139;
+    --slate-600: 71 85 105;
+    --slate-700: 51 65 85;
+    --slate-800: 30 41 59;
+    --slate-900: 15 23 42;
+    --slate-950: 2 6 23;
+    --surface: 255 255 255;
+  }
+
+  :root.dark {
+    --gray-50: 3 7 18;
+    --gray-100: 31 41 55;
+    --gray-200: 55 65 81;
+    --gray-300: 75 85 99;
+    --gray-400: 107 114 128;
+    --gray-500: 156 163 175;
+    --gray-600: 209 213 219;
+    --gray-700: 229 231 235;
+    --gray-800: 243 244 246;
+    --gray-900: 249 250 251;
+    --gray-950: 255 255 255;
+    --slate-50: 2 6 23;
+    --slate-100: 30 41 59;
+    --slate-200: 51 65 85;
+    --slate-300: 71 85 105;
+    --slate-400: 100 116 139;
+    --slate-500: 148 163 184;
+    --slate-600: 203 213 225;
+    --slate-700: 226 232 240;
+    --slate-800: 241 245 249;
+    --slate-900: 248 250 252;
+    --slate-950: 255 255 255;
+    --surface: 15 23 42;
+  }
+
   html {
     font-family: 'Inter', system-ui, sans-serif;
+    /* "only light" stops browsers from auto-darkening the light theme */
+    color-scheme: only light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -25,7 +85,7 @@
   }
 
   .card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+    @apply bg-surface rounded-lg shadow-sm border border-gray-200 p-6;
   }
 
   .container-custom {
@@ -72,11 +132,11 @@
 }
 
 .markdown-body pre {
-  @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4;
+  @apply bg-ink-900 text-ink-100 p-4 rounded-lg overflow-x-auto mb-4;
 }
 
 .markdown-body pre code {
-  @apply bg-transparent text-gray-100 p-0;
+  @apply bg-transparent text-ink-100 p-0;
 }
 
 .markdown-body blockquote {
