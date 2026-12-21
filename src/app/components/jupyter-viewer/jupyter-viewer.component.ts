@@ -29,6 +29,12 @@ declare var Prism: any;
       max-width: 1024px;
     }
 
+    /* Dark theme: page colours follow the theme; code cells and rich outputs keep their own */
+    .dark #notebook {
+      background: rgb(var(--surface));
+      color: rgb(var(--gray-800));
+    }
+
     .cell-content {
       border-radius: 4px;
       display: flex;

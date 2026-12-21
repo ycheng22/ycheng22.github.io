@@ -13,7 +13,7 @@
   </div>
 
   <!-- Search and Filter Bar -->
-  <div class="bg-white border-b border-gray-200">
+  <div class="bg-surface border-b border-gray-200">
     <div class="container-custom py-6">
       <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
         <!-- Search Bar -->
@@ -70,7 +70,7 @@
   </div>
 
   <!-- Tags Filter -->
-  <div class="bg-white border-b border-gray-200">
+  <div class="bg-surface border-b border-gray-200">
     <div class="container-custom py-6">
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-wrap gap-3 justify-center">
@@ -80,7 +80,7 @@
             [class.text-white]="selectedTag() === 'all'"
             [class.bg-gray-100]="selectedTag() !== 'all'"
             [class.text-gray-700]="selectedTag() !== 'all'"
-            class="px-4 py-2 rounded-lg font-medium transition-colors hover:bg-blue-100 hover:text-blue-800"
+            class="px-4 py-2 rounded-lg font-medium transition-colors hover:bg-blue-100 dark:hover:bg-blue-500/15 hover:text-blue-800 dark:hover:text-blue-300"
           >
             All
           </button>
@@ -91,7 +91,7 @@
             [class.text-white]="selectedTag() === tag"
             [class.bg-gray-100]="selectedTag() !== tag"
             [class.text-gray-700]="selectedTag() !== tag"
-            class="px-4 py-2 rounded-lg font-medium transition-colors hover:bg-blue-100 hover:text-blue-800"
+            class="px-4 py-2 rounded-lg font-medium transition-colors hover:bg-blue-100 dark:hover:bg-blue-500/15 hover:text-blue-800 dark:hover:text-blue-300"
           >
             {{ tag }}
           </button>

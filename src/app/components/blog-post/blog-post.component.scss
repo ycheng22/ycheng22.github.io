@@ -36,7 +36,7 @@
 :host ::ng-deep .markdown-content,
 :host ::ng-deep .notebook-content {
   max-width: none;
-  color: #374151;
+  color: rgb(var(--gray-700));
   line-height: 1.7;
   font-size: 1.125rem;
 }
@@ -47,7 +47,7 @@
 :host ::ng-deep .markdown-content h4,
 :host ::ng-deep .markdown-content h5,
 :host ::ng-deep .markdown-content h6 {
-  color: #111827;
+  color: rgb(var(--gray-900));
   font-weight: bold;
   margin-top: 2rem;
   margin-bottom: 1rem;
@@ -55,13 +55,13 @@
 
 :host ::ng-deep .markdown-content h1 {
   font-size: 2.5rem;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid rgb(var(--gray-200));
   padding-bottom: 0.5rem;
 }
 
 :host ::ng-deep .markdown-content h2 {
   font-size: 2rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid rgb(var(--gray-200));
   padding-bottom: 0.25rem;
 }
 
@@ -82,7 +82,7 @@
 }
 
 :host ::ng-deep .markdown-content p {
-  color: #374151;
+  color: rgb(var(--gray-700));
   line-height: 1.8;
   margin-bottom: 1.5rem;
 }
@@ -98,7 +98,7 @@
 }
 
 :host ::ng-deep .markdown-content code {
-  background-color: #f3f4f6;
+  background-color: rgb(var(--gray-100));
   color: #9333ea;
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
@@ -137,10 +137,10 @@
   border-left: 4px solid #9333ea;
   padding: 1rem 1.5rem;
   margin: 1.5rem 0;
-  background-color: #f8fafc;
+  background-color: rgb(var(--slate-50));
   border-radius: 0 0.5rem 0.5rem 0;
   font-style: italic;
-  color: #4b5563;
+  color: rgb(var(--gray-600));
 }
 
 :host ::ng-deep .markdown-content ul,
@@ -165,7 +165,7 @@
 :host ::ng-deep .markdown-content table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid #d1d5db;
+  border: 1px solid rgb(var(--gray-300));
   margin: 1.5rem 0;
   border-radius: 0.5rem;
   overflow: hidden;
@@ -174,19 +174,19 @@
 
 :host ::ng-deep .markdown-content th,
 :host ::ng-deep .markdown-content td {
-  border: 1px solid #d1d5db;
+  border: 1px solid rgb(var(--gray-300));
   padding: 0.75rem 1rem;
   text-align: left;
 }
 
 :host ::ng-deep .markdown-content th {
-  background-color: #f9fafb;
+  background-color: rgb(var(--gray-50));
   font-weight: 600;
-  color: #374151;
+  color: rgb(var(--gray-700));
 }
 
 :host ::ng-deep .markdown-content tr:nth-child(even) {
-  background-color: #f9fafb;
+  background-color: rgb(var(--gray-50));
 }
 
 :host ::ng-deep .markdown-content img {
@@ -200,7 +200,7 @@
 :host ::ng-deep .markdown-content hr {
   border: none;
   height: 2px;
-  background: linear-gradient(to right, transparent, #d1d5db, transparent);
+  background: linear-gradient(to right, transparent, rgb(var(--gray-300)), transparent);
   margin: 3rem 0;
 }
 
@@ -332,4 +332,18 @@
 
 :host ::ng-deep .markdown-content table {
   display: block;
+}
+
+// Dark theme: purple accents lightened for contrast on the dark page
+:host-context(.dark) ::ng-deep .markdown-content a,
+:host-context(.dark) ::ng-deep .markdown-content code {
+  color: #c084fc;
+}
+
+:host-context(.dark) ::ng-deep .markdown-content a:hover {
+  color: #d8b4fe;
+}
+
+:host-context(.dark) ::ng-deep .markdown-content pre code {
+  color: inherit;
 }
