@@ -1,7 +1,7 @@
 import { Component, computed } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PROFILE } from '../../data/profile';
-import { SKILL_DOMAIN, SKILL_ICONS, SKILLS } from '../../data/skills';
+import { SKILL_DOMAIN, SKILL_ICONS, SKILL_ICONS_MONO, SKILLS } from '../../data/skills';
 import { BlogCardComponent } from '../../components/blog-card/blog-card.component';
 import { ProjectCarouselComponent } from '../../components/project-carousel/project-carousel.component';
 import { BlogService } from '../../services/blog.service';
@@ -25,6 +25,7 @@ export class HomeComponent {
   );
   readonly skillDomain = SKILL_DOMAIN;
   readonly skillIcons = SKILL_ICONS;
+  readonly monoSkillIcons = SKILL_ICONS_MONO;
 
   readonly pinnedPosts = computed(() => this.blogPosts().filter((post) => post.pinned));
 

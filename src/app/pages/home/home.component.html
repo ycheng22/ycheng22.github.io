@@ -117,14 +117,14 @@
   </section>
 
   <!-- AI Projects Section -->
-  <section id="projects" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+  <section id="projects" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:to-blue-950/40">
     <div class="container-custom">
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-16">
           <div
-            class="w-16 h-16 bg-gradient-to-br from-sky-100 to-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            class="w-16 h-16 bg-gradient-to-br from-sky-100 dark:from-sky-950/40 to-blue-100 dark:to-blue-950/40 rounded-full flex items-center justify-center mx-auto mb-4"
           >
-            <svg class="w-8 h-8 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-8 h-8 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -145,7 +145,7 @@
   </section>
 
   <!-- Skills Section -->
-  <section class="py-20 bg-white rounded-2xl shadow-xl">
+  <section class="py-20 bg-surface rounded-2xl shadow-xl">
     <div class="container-custom">
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-12">
@@ -157,7 +157,7 @@
             <div class="contents lg:flex lg:flex-col lg:gap-6">
               @for (skill of column; track skill.title) {
                 <div
-                  class="bg-white rounded-2xl shadow-md hover:shadow-xl border border-slate-200 p-6 transition-shadow duration-300 lg:last:flex-1"
+                  class="bg-surface rounded-2xl shadow-md hover:shadow-xl border border-slate-200 p-6 transition-shadow duration-300 lg:last:flex-1"
                   [style.order]="skill.position"
                 >
                   <div class="flex items-center gap-3 mb-4">
@@ -196,6 +196,7 @@
                             width="16"
                             height="16"
                             class="w-4 h-4 object-contain"
+                            [class.icon-mono]="monoSkillIcons.has(item)"
                           />
                         }
                         {{ item }}
@@ -218,14 +219,14 @@
   <app-journey></app-journey>
 
   <!-- Languages Section -->
-  <section class="py-6 bg-gradient-to-br from-gray-50 to-purple-50 rounded-2xl">
+  <section class="py-6 bg-gradient-to-br from-gray-50 to-purple-50 dark:to-purple-950/40 rounded-2xl">
     <div class="container-custom">
-      <div class="bg-white rounded-2xl shadow-xl p-8">
+      <div class="bg-surface rounded-2xl shadow-xl p-8">
         <div class="text-center mb-12">
           <div
-            class="w-16 h-16 bg-gradient-to-br from-sky-100 to-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            class="w-16 h-16 bg-gradient-to-br from-sky-100 dark:from-sky-950/40 to-blue-100 dark:to-blue-950/40 rounded-full flex items-center justify-center mx-auto mb-4"
           >
-            <svg class="w-8 h-8 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-8 h-8 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -243,7 +244,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
           <!-- Chinese -->
           <div
-            class="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-6 border border-red-200 hover:shadow-lg transition-shadow duration-300"
+            class="bg-gradient-to-r from-red-50 dark:from-red-950/40 to-orange-50 dark:to-orange-950/40 rounded-xl p-6 border border-red-200 dark:border-red-500/30 hover:shadow-lg transition-shadow duration-300"
           >
             <div class="flex items-center mb-4">
               <div
@@ -262,7 +263,7 @@
             </div>
             <div class="flex items-center justify-between">
               <span
-                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800"
+                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 dark:bg-red-500/15 text-red-800 dark:text-red-300"
               >
                 Native
               </span>
@@ -271,7 +272,7 @@
 
           <!-- English -->
           <div
-            class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200 hover:shadow-lg transition-shadow duration-300"
+            class="bg-gradient-to-r from-blue-50 dark:from-blue-950/40 to-indigo-50 dark:to-indigo-950/40 rounded-xl p-6 border border-blue-200 dark:border-blue-500/30 hover:shadow-lg transition-shadow duration-300"
           >
             <div class="flex items-center mb-4">
               <div
@@ -290,7 +291,7 @@
             </div>
             <div class="flex items-center justify-between">
               <span
-                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800"
+                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 dark:bg-blue-500/15 text-blue-800 dark:text-blue-300"
               >
                 Fluent
               </span>
@@ -299,7 +300,7 @@
 
           <!-- French -->
           <div
-            class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-200 hover:shadow-lg transition-shadow duration-300"
+            class="bg-gradient-to-r from-indigo-50 dark:from-indigo-950/40 to-purple-50 dark:to-purple-950/40 rounded-xl p-6 border border-indigo-200 dark:border-indigo-500/30 hover:shadow-lg transition-shadow duration-300"
           >
             <div class="flex items-center mb-4">
               <div
@@ -318,7 +319,7 @@
             </div>
             <div class="flex items-center justify-between">
               <span
-                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800"
+                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-100 dark:bg-indigo-500/15 text-indigo-800 dark:text-indigo-300"
               >
                 Intermediate
               </span>

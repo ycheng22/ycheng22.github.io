@@ -97,6 +97,9 @@ const SIMPLE = 'https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons';
 const SVG_LOGOS =
   'https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos';
 
+/** Icons drawn as a single black glyph; inverted in the dark theme so they stay visible. */
+export const SKILL_ICONS_MONO = new Set(['OpenAI API', 'MCP servers', 'Cursor', 'Qodo', 'Pydantic', 'Next.js']);
+
 /** Pill icons, keyed by the item text in SKILLS. Items without an entry show text only. */
 export const SKILL_ICONS: Record<string, string> = {
   'OpenAI API': `${LOBE}/openai.svg`,

@@ -77,9 +77,9 @@ $sky: #0284c7;
 
 // Measured results, styled like an instrument readout
 .readout {
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgb(var(--slate-200));
   border-radius: 0.75rem;
-  background-color: #f8fafc;
+  background-color: rgb(var(--slate-50));
   background-image: linear-gradient(#eef2f7 1px, transparent 1px),
     linear-gradient(90deg, #eef2f7 1px, transparent 1px);
   background-size: 12px 12px;
@@ -94,7 +94,7 @@ $sky: #0284c7;
   min-height: 2.5rem;
 
   & + & {
-    border-top: 1px dashed #cbd5e1;
+    border-top: 1px dashed rgb(var(--slate-300));
   }
 }
 
@@ -117,7 +117,7 @@ $sky: #0284c7;
 // Group label drawn as a dimension line: |—— AI projects ——|
 .rail-group {
   padding-block: 0.5rem;
-  color: #64748b;
+  color: rgb(var(--slate-500));
   transition: color 150ms;
 
   &:hover {
@@ -136,14 +136,14 @@ $sky: #0284c7;
   align-items: center;
   gap: 0.5rem;
   height: 0.75rem;
-  border-inline: 1px solid #cbd5e1;
+  border-inline: 1px solid rgb(var(--slate-300));
 
   &::before,
   &::after {
     content: '';
     flex: 1;
     height: 1px;
-    background: #cbd5e1;
+    background: rgb(var(--slate-300));
   }
 }
 
@@ -153,14 +153,14 @@ $sky: #0284c7;
   text-align: left;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: rgb(var(--slate-400));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: color 150ms;
 
   &:hover {
-    color: #334155;
+    color: rgb(var(--slate-700));
   }
 
   &:focus-visible {
@@ -171,7 +171,7 @@ $sky: #0284c7;
 }
 
 .rail-item-active {
-  color: #0f172a;
+  color: rgb(var(--slate-900));
 }
 
 .nav-button {
@@ -180,9 +180,9 @@ $sky: #0284c7;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 9999px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  color: #334155;
+  border: 1px solid rgb(var(--slate-300));
+  background: rgb(var(--surface));
+  color: rgb(var(--slate-700));
   transition: border-color 150ms, color 150ms;
 
   &:hover:not(:disabled) {
@@ -204,5 +204,39 @@ $sky: #0284c7;
 @media (prefers-reduced-motion: reduce) {
   .track {
     scroll-behavior: auto;
+  }
+}
+
+// Dark theme: tints and colors that are not on the themed slate scale
+:host-context(.dark) {
+  .status {
+    background: rgb(245 158 11 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(245 158 11 / 0.3);
+    color: #fcd34d;
+  }
+
+  .status-live {
+    background: rgb(34 197 94 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(34 197 94 / 0.3);
+    color: #86efac;
+  }
+
+  .readout {
+    background-image: linear-gradient(rgb(var(--slate-100)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--slate-100)) 1px, transparent 1px);
+  }
+
+  .delta {
+    background: rgb(34 197 94 / 0.15);
+    color: #86efac;
+  }
+
+  .rail-group:hover,
+  .nav-button:hover:not(:disabled) {
+    color: #38bdf8;
+  }
+
+  .nav-button:hover:not(:disabled) {
+    border-color: #38bdf8;
   }
 }

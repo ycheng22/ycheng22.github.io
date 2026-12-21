@@ -23,7 +23,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: rgb(var(--slate-100));
 }
 
 ::-webkit-scrollbar-thumb {
@@ -33,6 +33,11 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #7c3aed;
+}
+
+// Single-colour black brand glyphs in skill pills: flip to white in the dark theme
+:host-context(.dark) .icon-mono {
+  filter: invert(1);
 }
 
 // Waving hand emoji next to the name in the hero

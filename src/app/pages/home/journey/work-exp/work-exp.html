@@ -22,11 +22,11 @@
         >
           <div class="w-full md:w-1/2" [ngClass]="{'md:pr-12': isEven, 'md:pl-12': !isEven}">
             <div
-              class="group relative bg-white/90 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-md hover:shadow-2xl border border-slate-200 transition-all duration-300 hover:-translate-y-2"
+              class="group relative bg-surface/90 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-md hover:shadow-2xl border border-slate-200 transition-all duration-300 hover:-translate-y-2"
             >
               <div class="mb-6 border-b border-slate-200 pb-4">
                 <span
-                  class="inline-block py-1.5 px-4 rounded-full bg-gradient-to-r from-blue-50 to-teal-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3 shadow-sm border border-blue-100"
+                  class="inline-block py-1.5 px-4 rounded-full bg-gradient-to-r from-blue-50 dark:from-blue-950/40 to-teal-50 dark:to-teal-950/40 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-3 shadow-sm border border-blue-100 dark:border-blue-500/30"
                 >
                   {{ exp.period }}
                 </span>
@@ -46,7 +46,7 @@
               <div class="flex flex-wrap gap-2 pt-2">
                 @for (tag of exp.tags; track tag) {
                 <span
-                  class="px-3 py-1.5 bg-gradient-to-r from-slate-50 to-slate-100 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 transition-all duration-200 group-hover:from-blue-50 group-hover:to-teal-50 group-hover:text-blue-700 group-hover:border-blue-200 group-hover:shadow-sm"
+                  class="px-3 py-1.5 bg-gradient-to-r from-slate-50 to-slate-100 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 transition-all duration-200 group-hover:from-blue-50 dark:group-hover:from-blue-950/40 group-hover:to-teal-50 dark:group-hover:to-teal-950/40 group-hover:text-blue-700 dark:group-hover:text-blue-300 group-hover:border-blue-200 dark:group-hover:border-blue-500/30 group-hover:shadow-sm"
                 >
                   {{ tag }}
                 </span>
@@ -62,7 +62,7 @@
             class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 flex items-center justify-center"
           >
             <div
-              class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white flex items-center justify-center shadow-xl ring-4 ring-white z-10 transition-all duration-300 hover:scale-110 hover:shadow-2xl overflow-hidden border-2 border-slate-100"
+              class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white flex items-center justify-center shadow-xl ring-4 ring-surface z-10 transition-all duration-300 hover:scale-110 hover:shadow-2xl overflow-hidden border-2 border-slate-100"
             >
               @if (exp.logo) {
               <img
