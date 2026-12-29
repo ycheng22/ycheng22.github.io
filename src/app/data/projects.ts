@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Financial document understanding',
     summary: 'Reads everyday financial documents and answers questions, with a confidence and a source for each.',
     image: '/img/projects/doc-parser.webp',
-    status: 'in-progress',
+    status: 'live',
     readings: [
       { label: 'Baseline', value: '617 / 620 fields' },
       { label: 'Cost', value: '$0.0005 / document' },
