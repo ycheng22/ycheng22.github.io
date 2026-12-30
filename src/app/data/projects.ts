@@ -50,6 +50,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Python', 'OCR', 'LLM', 'Playwright'],
     repo: 'https://github.com/ycheng22/doc-parser',
+    demo: 'https://docparser.vectorlab.me',
   },
   {
     name: 'local-llm-lab',
