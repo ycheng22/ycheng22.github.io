@@ -64,6 +64,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['GRPO', 'LoRA', 'TRL', 'Distillation'],
     repo: 'https://github.com/ycheng22/local-llm-lab',
+    post: '/blog/llm_01_inside_local_llm_lab',
   },
   {
     name: 'hands-on-vLLM',
