@@ -77,6 +77,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['vLLM', 'GPTQ', 'GuideLLM', 'CUDA'],
     repo: 'https://github.com/ycheng22/hands-on-vLLM',
+    post: '/blog/vllm_01_inside_hands_on_vllm',
   },
   {
     name: 'RAG-lab',
