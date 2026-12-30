@@ -8,11 +8,11 @@
   >
     @for (project of projects; track project.name; let i = $index) {
     <article
-      class="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-surface shadow-sm transition-colors duration-200 hover:border-sky-300"
+      class="relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-surface shadow-sm transition-colors duration-200 hover:border-sky-300"
       [attr.aria-label]="project.name + ', ' + (i + 1) + ' of ' + projects.length"
     >
       <a
-        [href]="project.demo ?? project.repo"
+        [href]="project.post ?? project.demo ?? project.repo"
         target="_blank"
         rel="noopener noreferrer"
         tabindex="-1"
@@ -79,11 +79,20 @@
             </svg>
           </a>
           }
+          @if (project.post) {
+          <!-- after:inset-0 stretches this link over the whole card; Code sits above it -->
+          <a
+            [routerLink]="project.post"
+            class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-sky-600 to-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-sm after:absolute after:inset-0 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+          >
+            Read the walkthrough
+          </a>
+          }
           <a
             [href]="project.repo"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-surface px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+            class="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-surface px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
           >
             <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path

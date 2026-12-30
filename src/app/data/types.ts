@@ -29,6 +29,7 @@ export interface Project {
   stack: string[];
   repo: string;
   demo?: string;
+  post?: string; // in-site blog route; makes the whole card open the post
 }
 
 export interface Experience {

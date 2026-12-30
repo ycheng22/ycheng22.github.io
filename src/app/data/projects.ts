@@ -90,5 +90,6 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['LangChain', 'LangGraph', 'RAGAS', 'pgvector'],
     repo: 'https://github.com/ycheng22/RAG-lab',
+    post: '/blog/rag_01_inside_rag_lab',
   },
 ];

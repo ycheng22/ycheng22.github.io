@@ -8,12 +8,14 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PROJECT_GROUPS, PROJECTS } from '../../data/projects';
 import { ProjectGroup } from '../../data/types';
 
 @Component({
   selector: 'app-project-carousel',
   standalone: true,
+  imports: [RouterLink],
   host: { class: 'block' },
   templateUrl: './project-carousel.component.html',
   styleUrls: ['./project-carousel.component.scss'],
